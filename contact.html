@@ -127,35 +127,68 @@
               <h3>Rašykite žinutę</h3>
               <p>Pateikite susidomėjimą darbo ar projekto tema.</p>
 
-              <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+              <form id="contact-feedback-form" class="contact-feedback-form" novalidate data-aos="fade-up" data-aos-delay="200">
                 <div class="row gy-4">
 
                   <div class="col-md-6">
-                    <input type="text" name="name" class="form-control" placeholder="Jūsų vardas" required="">
+                    <label for="contact-first-name" class="form-label">Vardas</label>
+                    <input type="text" id="contact-first-name" name="firstName" class="form-control" autocomplete="given-name" required>
+                    <small class="field-error" id="first-name-error"></small>
                   </div>
 
-                  <div class="col-md-6 ">
-                    <input type="email" class="form-control" name="email" placeholder="Jūsų el. paštas" required="">
+                  <div class="col-md-6">
+                    <label for="contact-last-name" class="form-label">Pavardė</label>
+                    <input type="text" id="contact-last-name" name="lastName" class="form-control" autocomplete="family-name" required>
+                    <small class="field-error" id="last-name-error"></small>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="contact-email" class="form-label">El. paštas</label>
+                    <input type="email" id="contact-email" name="email" class="form-control" autocomplete="email" required>
+                    <small class="field-error" id="email-error"></small>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="contact-phone" class="form-label">Telefono numeris</label>
+                    <input type="tel" id="contact-phone" name="phone" class="form-control" inputmode="numeric" autocomplete="tel" aria-describedby="phone-error" required>
+                    <small class="field-error" id="phone-error"></small>
                   </div>
 
                   <div class="col-12">
-                    <input type="text" class="form-control" name="subject" placeholder="Tema" required="">
+                    <label for="contact-address" class="form-label">Adresas</label>
+                    <input type="text" id="contact-address" name="address" class="form-control" autocomplete="street-address" required>
+                    <small class="field-error" id="address-error"></small>
                   </div>
 
-                  <div class="col-12">
-                    <textarea class="form-control" name="message" rows="6" placeholder="Žinutė" required=""></textarea>
+                  <div class="col-md-4 rating-field">
+                    <label for="rating-design" class="form-label">Kaip vertinate svetainės dizainą? (1–10)</label>
+                    <input type="number" id="rating-design" name="designRating" class="form-control" min="1" max="10" step="1" required>
+                    <small class="field-error" id="design-rating-error"></small>
+                  </div>
+
+                  <div class="col-md-4 rating-field">
+                    <label for="rating-usability" class="form-label">Kaip vertinate naudojimo patogumą? (1–10)</label>
+                    <input type="number" id="rating-usability" name="usabilityRating" class="form-control" min="1" max="10" step="1" required>
+                    <small class="field-error" id="usability-rating-error"></small>
+                  </div>
+
+                  <div class="col-md-4 rating-field">
+                    <label for="rating-content" class="form-label">Kaip vertinate turinį? (1–10)</label>
+                    <input type="number" id="rating-content" name="contentRating" class="form-control" min="1" max="10" step="1" required>
+                    <small class="field-error" id="content-rating-error"></small>
                   </div>
 
                   <div class="col-12 text-center">
-                    <div class="loading">Siunčiama</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">Jūsų žinutė išsiųsta. Ačiū!</div>
-
-                    <button type="submit" class="btn">Siųsti žinutę</button>
+                    <div class="form-actions">
+                      <button type="submit" id="contact-submit" class="btn" disabled>Siųsti</button>
+                      <button type="button" id="contact-clear" class="btn clear-button">Išvalyti</button>
+                    </div>
                   </div>
 
                 </div>
               </form>
+
+              <div id="contact-form-result" class="form-result" aria-live="polite"></div>
 
             </div>
           </div>
@@ -199,7 +232,6 @@
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/typed.js/typed.umd.js"></script>
   <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
@@ -211,6 +243,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 
 </body>
 
